@@ -1,0 +1,6 @@
+{
+  "name": "PRIVEA CUSTOM - Studio Percetakan & Merchandise Custom",
+  "description": "Studio percetakan & merchandise custom boutique: amplop resmi, dus kemasan die-cut, pin & gantungan kunci, mug keramik, dan goodie bag dengan akurasi warna CMYK tinggi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
