@@ -9,7 +9,7 @@ import {
 const CUSTOM_PRODUCTS_LIST = [
   'Pin Peniti & Gantungan Kunci Akrilik UV',
   'Mug Keramik Sublimasi SNI & Two-Tone',
-  'Goodie Bag Spunbond & Tote Bag Kanvas',
+  'Jasa Desain Grafis & Cetak Promosi',
 ];
 
 const PRODUCTION_SERVICES_LIST = [
@@ -118,9 +118,6 @@ export function Footer({ onNavigateCatalog }: FooterProps) {
         {/* Bottom Copyright Row */}
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} percetakan-merchandise. Hak Cipta Dilindungi.</p>
-          <p className="font-mono">
-            Standar Grafika Offset &amp; UV • Made with Precision
-          </p>
         </div>
       </div>
     </footer>

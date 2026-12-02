@@ -1,16 +1,16 @@
 import heroShowcaseImg from '../assets/images/privea_hero_showcase_1796181643006.jpg';
 import pinGantunganImg from '../assets/images/privea_pin_gantungan_1796181643721.jpg';
 import mugKeramikImg from '../assets/images/privea_mug_keramik_1796181646041.jpg';
-import goodieToteImg from '../assets/images/regenerated_image_1796182611037.png';
+import jasaDesainCetakImg from '../assets/images/regenerated_image_1796194028518.png';
 
-export type ProductCategory = 'Merchandise & Souvenir';
+export type ProductCategory = 'Merchandise & Souvenir' | 'Jasa Desain & Cetak';
 
 export interface ProductItem {
   id: string;
   name: string;
   category: ProductCategory;
-  minOrder: string;
-  leadTime: string;
+  minOrder?: string;
+  leadTime?: string;
   startingPrice: string;
   summary: string;
   description: string;
@@ -53,7 +53,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'Merchandise & Souvenir',
     minOrder: 'Min. 50 pcs',
     leadTime: '2 - 4 Hari Kerja',
-    startingPrice: 'Mulai Rp 2.800 / pcs',
+    startingPrice: 'Mulai Rp 10.000 / pcs',
     summary:
       'Souvenir event, komunitas, dan kampanye brand dengan cetakan warna tajam, laminasi pelindung, dan potongan laser akrilik.',
     description:
@@ -110,35 +110,34 @@ export const PRODUCTS: ProductItem[] = [
     ],
   },
   {
-    id: 'goodie-bag-tote-bag',
-    name: 'Goodie Bag & Tote Bag',
-    category: 'Merchandise & Souvenir',
-    minOrder: 'Min. 50 pcs',
-    leadTime: '4 - 7 Hari Kerja',
-    startingPrice: 'Mulai Rp 6.500 / pcs',
+    id: 'jasa-desain-dan-cetak',
+    name: 'Jasa Desain & Cetak',
+    category: 'Jasa Desain & Cetak',
+    startingPrice: 'Mulai Rp 10.000',
     summary:
-      'Tas promosi ramah lingkungan berbahan spunbond, blacu, hingga kanvas twill tebal dengan sablon presisi atau DTF full-color.',
+      'Layanan pembuatan desain grafis promosi, poster, brosur, hingga cetak siap pakai dengan kalibrasi warna standar percetakan.',
     description:
-      'Dijahit dengan standar beban harian dan teknik sablon maupun cetak digital tekstil berkekuatan tinggi agar logo brand tetap awet dipakai berulang kali.',
-    image: goodieToteImg,
-    imageAlt: 'Goodie bag spunbond teal, tote bag blacu katun natural, dan tote bag kanvas twill dengan sablon emblem',
+      'Mencakup perancangan desain visual dari nol maupun layout ulang siap cetak (pre-press) untuk kebutuhan poster, banner, menu UMKM, label kemasan, hingga cetak art paper & art carton presisi.',
+    image: jasaDesainCetakImg,
+    imageAlt:
+      'Meja studio desain grafis dan percetakan dengan proof art carton, katalog warna, dan poster promosi',
     materials: [
-      'Spunbond Eco 75 gsm',
-      'Blacu Katun Natural',
-      'Kanvas Twill Tebal Premium',
-      'Spunbond Jahit Tali Box',
+      'Desain Digital (File Siap Cetak PDF/AI/PNG)',
+      'Art Paper 150 gsm',
+      'Art Carton 260 gsm',
+      'Stiker Vinyl / Chromo A3+',
     ],
     sizes: [
-      'Small (20x25x8 cm)',
-      'Medium (25x35x10 cm)',
-      'Large (30x40x10 cm)',
-      'Tote Bag Flat Kanvas (35x40 cm)',
+      'A4 (21 x 29.7 cm)',
+      'A3+ (32 x 48 cm)',
+      'Poster A2 (42 x 59.4 cm)',
+      'Custom Ukuran Media',
     ],
     finishing: [
-      'Sablon Rubber 1 Warna',
-      'Sablon 2-3 Warna',
-      'Digital Print DTF Full Color',
-      'Tambah Perekat Velcro/Resleting',
+      'Revisi Desain 2-3x',
+      'Laminasi Doff / Glossy',
+      'Cutting Presisi / Die-Cut',
+      'File Master High-Res 300 DPI',
     ],
   },
 ];
@@ -163,13 +162,6 @@ export const PRODUCTION_STEPS: ProductionStep[] = [
     title: 'Proses Cetak & Finishing Presisi',
     description:
       'Dikerjakan dengan mesin offset komersial 4 warna, UV printing sublimasi, die-cut, laminasi, hingga foil emas.',
-    footerLabel: 'Jaminan Standar percetakan-merchandise',
-  },
-  {
-    code: '04. TAHAP',
-    title: 'Quality Control & Pengiriman',
-    description:
-      'Sortir QC manual per unit, shrink wrap kedap air, dan pengemasan master box bergaransi hingga tujuan.',
     footerLabel: 'Jaminan Standar percetakan-merchandise',
   },
 ];

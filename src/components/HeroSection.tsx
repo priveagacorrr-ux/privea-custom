@@ -65,33 +65,6 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* 3 Poin Kepercayaan */}
-            <div className="mt-10 pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-              <div>
-                <p className="font-mono text-xs font-semibold text-[#428d88] tabular-nums">
-                  01 / MOQ FLEKSIBEL
-                </p>
-                <p className="mt-1 text-sm font-semibold text-[#121212]">
-                  MOQ Rendah mulai 24–50 pcs
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-xs font-semibold text-[#428d88] tabular-nums">
-                  02 / STANDAR ISO 12647
-                </p>
-                <p className="mt-1 text-sm font-semibold text-[#121212]">
-                  Kalibrasi Warna CMYK 98%
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-xs font-semibold text-[#428d88] tabular-nums">
-                  03 / QUALITY ASSURANCE
-                </p>
-                <p className="mt-1 text-sm font-semibold text-[#121212]">
-                  Sampel Proof Sebelum Cetak Masal
-                </p>
-              </div>
-            </div>
           </div>
       </div>
     </section>

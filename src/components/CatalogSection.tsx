@@ -20,6 +20,7 @@ export function CatalogSection({ onSelectProduct }: CatalogSectionProps) {
   const tabs: { key: FilterTab; label: string }[] = [
     { key: 'Semua', label: `Semua (${PRODUCTS.length})` },
     { key: 'Merchandise & Souvenir', label: 'Merchandise & Souvenir' },
+    { key: 'Jasa Desain & Cetak', label: 'Jasa Desain & Cetak' },
   ];
 
   return (
@@ -71,7 +72,7 @@ export function CatalogSection({ onSelectProduct }: CatalogSectionProps) {
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {filteredProducts.map((product) => {
             const quickOrderUrl = buildWhatsAppUrl(
-              `Halo percetakan-merchandise, saya ingin memesan produk *${product.name}* (${product.minOrder}). Mohon informasi detail estimasi harga dan pengiriman.`
+              `Halo percetakan-merchandise, saya ingin memesan produk *${product.name}*${product.minOrder ? ` (${product.minOrder})` : ''}. Mohon informasi detail estimasi harga dan pengiriman.`
             );
 
             return (
@@ -119,10 +120,18 @@ export function CatalogSection({ onSelectProduct }: CatalogSectionProps) {
                     <span className="font-sans font-medium text-[#428d88]">
                       {product.category}
                     </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{product.minOrder}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{product.leadTime}</span>
+                    {product.minOrder && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>{product.minOrder}</span>
+                      </>
+                    )}
+                    {product.leadTime && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>{product.leadTime}</span>
+                      </>
+                    )}
                   </div>
 
                   <h3 className="mt-2.5 font-display text-xl font-semibold text-[#121212] tracking-tight">

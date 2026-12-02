@@ -6,6 +6,10 @@ import galerySampleKit from '../assets/images/galery_sample_kit_1796183998802.jp
 import galeryPosterEditorial from '../assets/images/galery_poster_editorial_1796184567548.jpg';
 import galeryPosterKopi from '../assets/images/galery_poster_kopi_1796184568565.jpg';
 import galeryPosterEvent from '../assets/images/galery_poster_event_1796184569748.jpg';
+import galeryMugEnamelVertical from '../assets/images/galery_mug_enamel_vertical_1796191745903.jpg';
+import galeryToteKanvasVertical from '../assets/images/galery_tote_kanvas_vertical_1796191745728.jpg';
+import galeryPosterPromoVertical from '../assets/images/galery_poster_promo_vertical_1796191746457.jpg';
+import galeryMerchStudioVertical from '../assets/images/regenerated_image_1796193294569.png';
 
 export type GalleryCategory = 'Poster' | 'Produk UMKM';
 
@@ -75,5 +79,33 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'Produk UMKM',
     image: galeryQcPacking,
     imageAlt: 'Meja quality control dan pengemasan mug custom serta tote bag ke dalam dus kraft',
+  },
+  {
+    id: 'galery-mug-enamel-vertical',
+    title: 'Mug Enamel & Keramik Two-Tone Stack',
+    category: 'Produk UMKM',
+    image: galeryMugEnamelVertical,
+    imageAlt: 'Susunan mug enamel vintage dan mug keramik two-tone teal dengan cetakan ilustrasi garis',
+  },
+  {
+    id: 'galery-tote-kanvas-vertical',
+    title: 'Koleksi Tote Bag Kanvas & Spunbond Teal',
+    category: 'Produk UMKM',
+    image: galeryToteKanvasVertical,
+    imageAlt: 'Koleksi tote bag kanvas natural dan goodie bag spunbond teal dengan sablon motif geometris',
+  },
+  {
+    id: 'galery-poster-promo-vertical',
+    title: 'Poster Art Carton Vertical Showcase',
+    category: 'Poster',
+    image: galeryPosterPromoVertical,
+    imageAlt: 'Koleksi poster cetak art carton vertikal dengan desain geometris teal dan kuning emas',
+  },
+  {
+    id: 'galery-merch-studio-vertical',
+    title: 'Display Merchandise Studio Set',
+    category: 'Produk UMKM',
+    image: galeryMerchStudioVertical,
+    imageAlt: 'Tampilan vertikal set merchandise custom berisi tote bag katun, pin matte, mug keramik two-tone, dan gantungan akrilik',
   },
 ];

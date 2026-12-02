@@ -22,7 +22,7 @@ export function ProductionFlowSection({ onOpenPrePress }: ProductionFlowSectionP
               className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#121212]"
               style={{ textWrap: 'balance' }}
             >
-              Alur Produksi 4 Langkah percetakan-merchandise
+              Alur Produksi 3 Langkah percetakan-merchandise
             </h2>
           </div>
 
@@ -36,8 +36,8 @@ export function ProductionFlowSection({ onOpenPrePress }: ProductionFlowSectionP
           </button>
         </div>
 
-        {/* 4 Step Cards */}
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 3 Step Cards */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
           {PRODUCTION_STEPS.map((step) => (
             <div
               key={step.code}

@@ -72,10 +72,18 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
             <span className="font-sans font-semibold text-[#428d88]">
               {product.category}
             </span>
-            <span aria-hidden="true">·</span>
-            <span>{product.minOrder}</span>
-            <span aria-hidden="true">·</span>
-            <span>{product.leadTime}</span>
+            {product.minOrder && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{product.minOrder}</span>
+              </>
+            )}
+            {product.leadTime && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{product.leadTime}</span>
+              </>
+            )}
           </div>
 
           <button
