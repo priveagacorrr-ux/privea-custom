@@ -6,7 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   const rawBase = process.env.VITE_BASE_PATH || '/';
-  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+  const normalizedBase = rawBase.replace(/^\/+|\/+$/g, '');
+  const base = normalizedBase ? `/${normalizedBase}/` : '/';
 
   return {
     base,

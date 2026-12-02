@@ -30,7 +30,7 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - - name: Install dependencies
+      - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then
             npm ci --legacy-peer-deps
@@ -44,7 +44,7 @@ jobs:
       - name: Build production bundle
         run: npm run build
         env:
-          VITE_BASE_PATH: "${{ steps.pages.outputs.base_path }}/"
+          VITE_BASE_PATH: "${{ steps.pages.outputs.base_path }}"
 
       - name: Add .nojekyll file
         run: touch dist/.nojekyll
