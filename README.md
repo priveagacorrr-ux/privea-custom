@@ -4,7 +4,7 @@ Website landing page, katalog interaktif, dan galeri dokumentasi untuk studio pe
 
 ## Deploy via GitHub Pages
 
-Proyek ini sudah dilengkapi workflow otomatis di `.github/workflows/deploy.yml` dan dukungan base path dinamis di `vite.config.ts`.
+Proyek ini sudah dilengkapi workflow otomatis di `.github/workflows/priveadeploy.yml` dan dukungan base path dinamis di `vite.config.ts`.
 
 ### Langkah Deploy:
 1. Buat repository baru di GitHub dan push seluruh file proyek ke branch `main` (atau `master`):
