@@ -1,6 +1,7 @@
-import { ArrowDownRight } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import {
   buildWhatsAppUrl,
+  CANVA_LINK_URL,
   DEFAULT_WHATSAPP_MESSAGE,
   WHATSAPP_NUMBER_DISPLAY,
 } from '../data/catalog';
@@ -61,6 +62,16 @@ export function HeroSection() {
                   className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-[#121212] bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 rounded-xl transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#428d88]"
                 >
                   Konsultasi WhatsApp ({WHATSAPP_NUMBER_DISPLAY})
+                </a>
+
+                <a
+                  href={CANVA_LINK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 px-6 py-3 text-sm font-semibold text-[#428d88] bg-white border border-[#428d88]/40 hover:border-[#428d88] hover:bg-[#428d88]/5 rounded-xl transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#428d88]"
+                >
+                  Buka Canva
+                  <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
             </div>

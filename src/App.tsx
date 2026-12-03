@@ -7,12 +7,15 @@ import { Navbar, type ActivePage } from './components/Navbar';
 import { PrePressModal } from './components/PrePressModal';
 import { ProductModal } from './components/ProductModal';
 import { ProductionFlowSection } from './components/ProductionFlowSection';
+import { TeamProfilePage } from './components/TeamProfilePage';
 import type { ProductItem } from './data/catalog';
 
 export default function App() {
-  const [activePage, setActivePage] = useState<ActivePage>(() =>
-    window.location.hash === '#galery' ? 'galery' : 'home'
-  );
+  const [activePage, setActivePage] = useState<ActivePage>(() => {
+    if (window.location.hash === '#galery') return 'galery';
+    if (window.location.hash === '#profil-kelompok') return 'profil';
+    return 'home';
+  });
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
   const [isPrePressOpen, setIsPrePressOpen] = useState(false);
 
@@ -20,6 +23,8 @@ export default function App() {
     const handleHashChange = () => {
       if (window.location.hash === '#galery') {
         setActivePage('galery');
+      } else if (window.location.hash === '#profil-kelompok') {
+        setActivePage('profil');
       } else {
         setActivePage('home');
       }
@@ -48,6 +53,14 @@ export default function App() {
     }
   };
 
+  const handleNavigateTeam = () => {
+    setActivePage('profil');
+    if (window.location.hash !== '#profil-kelompok') {
+      window.history.pushState(null, '', '#profil-kelompok');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleNavigateGallery = () => {
     setActivePage('galery');
     if (window.location.hash !== '#galery') {
@@ -61,12 +74,15 @@ export default function App() {
       <Navbar
         activePage={activePage}
         onNavigateHome={handleNavigateHome}
+        onNavigateTeam={handleNavigateTeam}
         onNavigateGallery={handleNavigateGallery}
         onOpenPrePress={() => setIsPrePressOpen(true)}
       />
 
       <main className="flex-1">
-        {activePage === 'galery' ? (
+        {activePage === 'profil' ? (
+          <TeamProfilePage onBackHome={() => handleNavigateHome()} />
+        ) : activePage === 'galery' ? (
           <GalleryPage onBackHome={() => handleNavigateHome()} />
         ) : (
           <>

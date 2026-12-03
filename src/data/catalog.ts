@@ -37,6 +37,7 @@ export interface PrePressRule {
 export const WHATSAPP_NUMBER_DISPLAY = '085199130645';
 export const WHATSAPP_NUMBER_INTL = '6285199130645';
 export const INSTAGRAM_HANDLE = '@priveacustom_';
+export const CANVA_LINK_URL = 'https://canva.link/5ioz3ddkvck0ac3';
 export const HERO_SHOWCASE_IMAGE = heroShowcaseImg;
 
 export function buildWhatsAppUrl(message: string): string {
