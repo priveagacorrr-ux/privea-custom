@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { BriefPage } from './components/BriefPage';
 import { CatalogSection } from './components/CatalogSection';
 import { Footer } from './components/Footer';
 import { GalleryPage } from './components/GalleryPage';
@@ -14,6 +15,7 @@ export default function App() {
   const [activePage, setActivePage] = useState<ActivePage>(() => {
     if (window.location.hash === '#galery') return 'galery';
     if (window.location.hash === '#profil-kelompok') return 'profil';
+    if (window.location.hash === '#brief') return 'brief';
     return 'home';
   });
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
@@ -25,6 +27,8 @@ export default function App() {
         setActivePage('galery');
       } else if (window.location.hash === '#profil-kelompok') {
         setActivePage('profil');
+      } else if (window.location.hash === '#brief') {
+        setActivePage('brief');
       } else {
         setActivePage('home');
       }
@@ -69,6 +73,14 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleNavigateBrief = () => {
+    setActivePage('brief');
+    if (window.location.hash !== '#brief') {
+      window.history.pushState(null, '', '#brief');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#fcfdfd] text-[#121212]">
       <Navbar
@@ -76,6 +88,7 @@ export default function App() {
         onNavigateHome={handleNavigateHome}
         onNavigateTeam={handleNavigateTeam}
         onNavigateGallery={handleNavigateGallery}
+        onNavigateBrief={handleNavigateBrief}
         onOpenPrePress={() => setIsPrePressOpen(true)}
       />
 
@@ -84,6 +97,8 @@ export default function App() {
           <TeamProfilePage onBackHome={() => handleNavigateHome()} />
         ) : activePage === 'galery' ? (
           <GalleryPage onBackHome={() => handleNavigateHome()} />
+        ) : activePage === 'brief' ? (
+          <BriefPage onBackHome={() => handleNavigateHome()} />
         ) : (
           <>
             <HeroSection />

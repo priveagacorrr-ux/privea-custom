@@ -7,13 +7,14 @@ import {
   WHATSAPP_NUMBER_DISPLAY,
 } from '../data/catalog';
 
-export type ActivePage = 'home' | 'profil' | 'galery';
+export type ActivePage = 'home' | 'profil' | 'galery' | 'brief';
 
 interface NavbarProps {
   activePage: ActivePage;
   onNavigateHome: (sectionId?: string) => void;
   onNavigateTeam: () => void;
   onNavigateGallery: () => void;
+  onNavigateBrief: () => void;
   onOpenPrePress: () => void;
 }
 
@@ -22,6 +23,7 @@ export function Navbar({
   onNavigateHome,
   onNavigateTeam,
   onNavigateGallery,
+  onNavigateBrief,
   onOpenPrePress,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -48,6 +50,11 @@ export function Navbar({
     onNavigateGallery();
   };
 
+  const handleOpenBrief = () => {
+    setMobileMenuOpen(false);
+    onNavigateBrief();
+  };
+
   return (
     <header className="sticky top-0 z-40 bg-[#fcfdfd]/95 backdrop-blur-md border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-6">
@@ -66,7 +73,7 @@ export function Navbar({
         {/* Zone 2: Desktop Navigation Links */}
         <nav
           aria-label="Navigasi Utama"
-          className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-slate-600"
+          className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium text-slate-600"
         >
           <button
             type="button"
@@ -118,6 +125,18 @@ export function Navbar({
             }`}
           >
             Galery
+          </button>
+          <button
+            type="button"
+            onClick={handleOpenBrief}
+            aria-current={activePage === 'brief' ? 'page' : undefined}
+            className={`hover:text-[#121212] hover:underline underline-offset-4 decoration-[#428d88] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              activePage === 'brief'
+                ? 'text-[#121212] underline underline-offset-4 decoration-2 decoration-[#428d88]'
+                : ''
+            }`}
+          >
+            Brief
           </button>
         </nav>
 
@@ -208,6 +227,18 @@ export function Navbar({
               }`}
             >
               Galery
+            </button>
+            <button
+              type="button"
+              onClick={handleOpenBrief}
+              aria-current={activePage === 'brief' ? 'page' : undefined}
+              className={`text-left px-3 py-3 text-sm font-medium rounded-xl transition-colors cursor-pointer ${
+                activePage === 'brief'
+                  ? 'bg-[#428d88]/10 text-[#121212] font-semibold'
+                  : 'text-[#121212] hover:bg-slate-100'
+              }`}
+            >
+              Brief
             </button>
           </nav>
 
