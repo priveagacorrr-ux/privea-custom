@@ -1,17 +1,15 @@
-import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Download,
   Eye,
   Maximize2,
   Trash2,
-  Upload,
   X,
 } from 'lucide-react';
 import { DEFAULT_PROOF_PHOTOS } from '../data/proofs';
 import {
   deleteProofItem,
   loadAllProofItems,
-  saveProofItem,
   type ProofCategory,
   type StoredProofItem,
 } from '../utils/proofStorage';
@@ -52,8 +50,6 @@ const PROOF_SLOTS: ProofSlotConfig[] = [
   },
 ];
 
-const ACCEPTED_PROOF_TYPES = '.png,.jpg,.jpeg,image/png,image/jpeg';
-
 function isPngOrJpgFile(file: { name: string; type: string }): boolean {
   const lowerType = file.type.toLowerCase();
   return (
@@ -74,11 +70,6 @@ export function ProofArchiveSection() {
     Partial<Record<ProofCategory, string>>
   >({});
   const [previewEntry, setPreviewEntry] = useState<DisplayProofEntry | null>(null);
-  const fileInputRefs = useRef<Record<ProofCategory, HTMLInputElement | null>>({
-    logo: null,
-    kemasan: null,
-    stiker: null,
-  });
 
   useEffect(() => {
     let active = true;
@@ -184,52 +175,6 @@ export function ProofArchiveSection() {
     return map;
   }, [customByCategory, customUrls]);
 
-  const handleTriggerUpload = (category: ProofCategory) => {
-    fileInputRefs.current[category]?.click();
-  };
-
-  const handleFileChange = async (
-    category: ProofCategory,
-    event: ChangeEvent<HTMLInputElement>
-  ) => {
-    const file = Array.from(event.target.files ?? []).find((f) =>
-      isPngOrJpgFile(f)
-    );
-    event.target.value = '';
-    if (!file) return;
-
-    const previous = customByCategory[category];
-    const normalizedType =
-      file.type.toLowerCase() === 'image/png' ||
-      file.type.toLowerCase() === 'image/x-png' ||
-      /\.png$/i.test(file.name)
-        ? 'image/png'
-        : 'image/jpeg';
-
-    const record: StoredProofItem = {
-      id: `${category}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      category,
-      fileName: file.name,
-      fileType: normalizedType,
-      fileSize: file.size,
-      createdAt: Date.now(),
-      blob: file,
-    };
-
-    try {
-      if (previous) {
-        await deleteProofItem(previous.id).catch(() => {});
-      }
-      await saveProofItem(record);
-      setCustomByCategory((prev) => ({
-        ...prev,
-        [category]: record,
-      }));
-    } catch {
-      // IndexedDB unavailable
-    }
-  };
-
   const handleDeleteProof = async (entry: DisplayProofEntry) => {
     if (entry.isDefault || !entry.storedItem) return;
 
@@ -293,16 +238,6 @@ export function ProofArchiveSection() {
                 className="flex flex-col justify-between bg-white border border-slate-200 rounded-2xl p-6"
               >
                 <div>
-                  <input
-                    ref={(el) => {
-                      fileInputRefs.current[slot.category] = el;
-                    }}
-                    type="file"
-                    accept={ACCEPTED_PROOF_TYPES}
-                    onChange={(event) => handleFileChange(slot.category, event)}
-                    className="hidden"
-                    aria-label={`Unggah foto PNG atau JPG untuk ${slot.title}`}
-                  />
 
                   {/* Metadata Line */}
                   <div className="flex items-center justify-between gap-3 text-xs font-mono tabular-nums">
@@ -345,43 +280,11 @@ export function ProofArchiveSection() {
                   <button
                     type="button"
                     onClick={() => setPreviewEntry(activeEntry)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-[#121212] bg-[#f8d00a] hover:bg-[#eec604] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-[#121212] bg-[#f8d00a] hover:bg-[#eec604] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     Lihat
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleTriggerUpload(slot.category)}
-                    aria-label={`Ganti foto ${slot.title}`}
-                    title="Ganti foto (PNG / JPG)"
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 text-slate-600 hover:text-[#121212] hover:bg-slate-50 transition-colors cursor-pointer shrink-0"
-                  >
-                    <Upload className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleDownloadProof(activeEntry)}
-                    aria-label={`Unduh foto ${slot.title}`}
-                    title="Unduh foto"
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 text-slate-600 hover:text-[#121212] hover:bg-slate-50 transition-colors cursor-pointer shrink-0"
-                  >
-                    <Download className="w-4 h-4" />
-                  </button>
-
-                  {!activeEntry.isDefault && (
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteProof(activeEntry)}
-                      aria-label={`Kembalikan foto bawaan ${slot.title}`}
-                      title="Hapus foto kustom"
-                      className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 text-slate-600 hover:text-red-600 hover:bg-slate-50 transition-colors cursor-pointer shrink-0"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  )}
                 </div>
               </article>
             );
