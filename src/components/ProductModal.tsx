@@ -43,7 +43,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
   if (!product) return null;
 
   const orderMessage = [
-    `Halo percetakan-merchandise, saya ingin konsultasi & pesan produk *${product.name}*.`,
+    `Halo privea custom, saya ingin konsultasi & pesan produk *${product.name}*.`,
     selectedMaterial ? `- Material: ${selectedMaterial}` : '',
     selectedSize ? `- Ukuran: ${selectedSize}` : '',
     selectedFinishing ? `- Finishing: ${selectedFinishing}` : '',

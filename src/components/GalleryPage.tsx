@@ -223,7 +223,7 @@ export function GalleryPage({ onBackHome }: GalleryPageProps) {
 
               <a
                 href={buildWhatsAppUrl(
-                  `Halo percetakan-merchandise, saya tertarik memesan produk seperti pada galery: *${selectedItem.title}*.`
+                  `Halo privea custom, saya tertarik memesan produk seperti pada galery: *${selectedItem.title}*.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

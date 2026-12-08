@@ -45,7 +45,7 @@ export function buildWhatsAppUrl(message: string): string {
 }
 
 export const DEFAULT_WHATSAPP_MESSAGE =
-  'Halo percetakan-merchandise, saya ingin konsultasi pemesanan produk cetak & merchandise custom.';
+  'Halo privea custom, saya ingin konsultasi pemesanan produk cetak & merchandise custom.';
 
 export const PRODUCTS: ProductItem[] = [
   {
