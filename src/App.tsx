@@ -7,8 +7,8 @@ import { Navbar, type ActivePage } from './components/Navbar';
 import { PrePressModal } from './components/PrePressModal';
 import { ProductModal } from './components/ProductModal';
 import { ProductionFlowSection } from './components/ProductionFlowSection';
-import { ProofArchiveSection } from './components/ProofArchiveSection';
 import { TeamProfilePage } from './components/TeamProfilePage';
+import { UmkmProjectProofSection } from './components/UmkmProjectProofSection';
 import type { ProductItem } from './data/catalog';
 
 export default function App() {
@@ -90,7 +90,7 @@ export default function App() {
             <HeroSection />
             <CatalogSection onSelectProduct={(product) => setSelectedProduct(product)} />
             <ProductionFlowSection onOpenPrePress={() => setIsPrePressOpen(true)} />
-            <ProofArchiveSection />
+            <UmkmProjectProofSection />
           </>
         )}
       </main>
