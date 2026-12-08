@@ -74,12 +74,17 @@ export function UmkmProjectProofSection() {
             <p className="text-xs font-semibold tracking-wider text-[#428d88] uppercase">
               Portofolio Produksi UMKM
             </p>
-            <h2
-              className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#121212]"
-              style={{ textWrap: 'balance' }}
-            >
-              Bukti Nyata Projek UMKM
-            </h2>
+            <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h2
+                className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#121212]"
+                style={{ textWrap: 'balance' }}
+              >
+                Bukti Nyata
+              </h2>
+              <span className="text-xs sm:text-sm font-medium text-slate-500">
+                Proyek UMKM
+              </span>
+            </div>
           </div>
 
           <p className="text-xs sm:text-sm text-slate-600 tabular-nums shrink-0">
